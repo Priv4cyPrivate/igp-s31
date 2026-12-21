@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>IGP-S31</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ff5fae'/%3E%3Ccircle cx='22' cy='29' r='4' fill='%2305070b'/%3E%3Ccircle cx='42' cy='29' r='4' fill='%2305070b'/%3E%3Cpath d='M26 39q6 6 12 0' stroke='%2305070b' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#1d1033; --muted:#6b5a86; --soft:#4a3a66;
+  --card:rgba(255,255,255,.74); --card-strong:rgba(255,255,255,.9);
+  --pink:#ff3d9a; --pink2:#ff7fc0; --cyan:#1fb6e8; --green:#12c47a; --gold:#ffb703; --rose:#ff4d6d; --lilac:#8b5cf6;
+  --font:Inter,"Segoe UI","Hiragino Sans","Yu Gothic UI","Meiryo","Malgun Gothic","Microsoft JhengHei","Microsoft YaHei",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:var(--font);overflow-x:hidden;
+  background:linear-gradient(135deg,#ffb3dc 0%,#e3a6ff 30%,#a9b8ff 60%,#8fe3ff 100%) fixed}
+body::before{content:"";position:fixed;inset:-30%;z-index:0;pointer-events:none;
+  background:linear-gradient(rgba(255,255,255,.55) 1.5px,transparent 1.5px) 0 0/58px 58px,
+             linear-gradient(90deg,rgba(255,255,255,.45) 1.5px,transparent 1.5px) 0 0/58px 58px;
+  transform:perspective(600px) rotateX(38deg) translateY(10%);animation:gridDrift 9s linear infinite;opacity:.55;
+  -webkit-mask:linear-gradient(transparent,#000 45%);mask:linear-gradient(transparent,#000 45%)}
+body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(circle at 15% 15%,rgba(255,255,255,.55),transparent 35%),
+             radial-gradient(circle at 85% 70%,rgba(255,61,154,.25),transparent 40%)}
+@keyframes gridDrift{100%{transform:perspective(600px) rotateX(38deg) translateY(calc(10% + 58px))}}
+@keyframes rise{0%{transform:translate3d(0,0,0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translate3d(var(--dx,20px),-115vh,0) scale(1.1);opacity:0}}
+@keyframes spin{100%{transform:rotate(360deg)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-16px) rotate(calc(var(--r,0deg) * -1))}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes shine{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+@keyframes pop{0%{transform:scale(.85) translateY(20px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes inview{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.particles span{position:fixed;bottom:-30px;z-index:0;pointer-events:none;font-size:18px;animation:rise linear infinite;color:#fff;
+  text-shadow:0 0 12px rgba(255,61,154,.6)}
+.floaty{position:fixed;z-index:0;pointer-events:none;opacity:.85;animation:bob 6s ease-in-out infinite;filter:drop-shadow(0 10px 18px rgba(120,40,160,.25))}
+.floaty svg{width:100%;height:100%}
+
+main,header.top{position:relative;z-index:2}
+header.top{position:sticky;top:0;z-index:10;backdrop-filter:blur(16px);background:rgba(255,255,255,.55);border-bottom:1px solid rgba(255,255,255,.7);box-shadow:0 6px 24px rgba(120,40,160,.12)}
+.bar{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:950;font-size:20px;color:var(--ink);text-decoration:none}
+.brand .face{width:32px;height:32px}
+.brand b{color:var(--pink)}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav a{color:var(--soft);text-decoration:none;font-size:13.5px;font-weight:800;padding:8px 12px;border-radius:999px}
+nav a:hover{background:#fff;color:var(--pink);box-shadow:0 6px 16px rgba(255,61,154,.2)}
+select{font:inherit;font-size:13px;font-weight:800;color:var(--ink);background:#fff;border:2px solid rgba(255,61,154,.3);border-radius:999px;padding:7px 12px}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+section{margin:30px 0;animation:inview .7s ease both}
+.deck{position:relative;border-radius:22px;background:var(--card);backdrop-filter:blur(18px);
+  border:2px solid rgba(255,255,255,.85);box-shadow:0 20px 60px rgba(110,40,170,.18)}
+.glow{border:2px solid transparent;background:linear-gradient(var(--card-strong),var(--card-strong)) padding-box,
+  linear-gradient(90deg,#ff3d9a,#8b5cf6,#1fb6e8,#ff3d9a) border-box;background-size:auto,200% 100%;animation:shine 6s linear infinite}
+.pad{padding:26px 28px}
+h2{font-size:27px;font-weight:950;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+h2 .face{width:34px;height:34px}
+.sub{color:var(--muted);font-size:13.5px;margin:0 0 18px;font-weight:600}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;
+  color:#fff;background:linear-gradient(90deg,var(--pink),var(--lilac));padding:6px 12px;border-radius:999px;box-shadow:0 6px 18px rgba(255,61,154,.3)}
+.tag.cyan{background:linear-gradient(90deg,var(--cyan),var(--green))}
+.tag.gray{background:#9a8fb0;box-shadow:none}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.3fr 1fr;overflow:hidden}
+.hero .left{padding:40px 38px}
+.hero h1{font-size:clamp(52px,8vw,92px);line-height:.95;margin:18px 0 10px;font-weight:950;letter-spacing:-.02em;
+  background:linear-gradient(90deg,#ff3d9a,#8b5cf6,#1fb6e8,#ff3d9a);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+.motto{font-size:20px;font-weight:900;color:var(--pink);margin:0 0 6px}
+.hero p{color:var(--soft);margin:0 0 22px;font-weight:600}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:470px}
+.chip{padding:12px 14px;border-radius:16px;background:#fff;box-shadow:0 8px 22px rgba(110,40,170,.1)}
+.chip strong{display:block;font-size:20px;font-weight:950}
+.chip span{display:block;margin-top:2px;color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.hero .right{position:relative;display:grid;place-items:center;padding:24px;
+  background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.9),rgba(255,255,255,0) 65%)}
+.mascot{width:min(270px,75%);animation:bob 4.5s ease-in-out infinite;filter:drop-shadow(0 18px 30px rgba(255,61,154,.35))}
+.mascot .eye{transform-origin:center;transform-box:fill-box;animation:blink 4.5s infinite}
+.orbit{position:absolute;inset:12%;border-radius:50%;border:3px dashed rgba(255,61,154,.35);animation:spin 30s linear infinite}
+
+/* avatars */
+.av{position:relative;flex:none;border-radius:50%;overflow:hidden;background:#fff;border:3px solid #fff;box-shadow:0 6px 16px rgba(110,40,170,.18)}
+.av img,.av svg{width:100%;height:100%;display:block;object-fit:cover}
+.ring{position:relative;flex:none}
+.ring::before{content:"";position:absolute;inset:-8px;border-radius:50%;padding:4px;
+  background:conic-gradient(#ff3d9a,#8b5cf6,#1fb6e8,#12c47a,#ffb703,#ff3d9a);animation:spin 4s linear infinite;
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px))}
+
+/* leaders */
+.leaders{display:grid;grid-template-columns:330px 1fr;gap:18px}
+.r5{text-align:center;padding:30px 22px;cursor:pointer}
+.r5 .ring{width:170px;height:170px;margin:14px auto 18px}
+.r5 .av{width:170px;height:170px}
+.r5 .nm{font-size:23px;font-weight:950}
+.crown{position:absolute;top:-30px;left:50%;transform:translateX(-50%);font-size:38px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2))}
+.badge{display:inline-block;font-size:11px;font-weight:950;padding:3px 9px;border-radius:999px;letter-spacing:.04em;vertical-align:middle;color:#fff}
+.b5{background:linear-gradient(90deg,#ffb703,#ff7a00)}
+.b4{background:linear-gradient(90deg,var(--pink),var(--lilac))}
+.b3{background:linear-gradient(90deg,var(--cyan),#5b8cff)}
+.b2{background:linear-gradient(90deg,var(--green),#3ccfa0)}
+.b1{background:#9a8fb0}
+.role{display:inline-block;margin-top:6px;font-size:11px;font-weight:900;color:#b06d00;background:#fff4d6;border-radius:999px;padding:3px 10px}
+.r4grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:14px;padding:22px}
+.r4,.mcard{display:flex;flex-direction:column;align-items:center;text-align:center;border-radius:18px;background:#fff;cursor:pointer;
+  box-shadow:0 8px 22px rgba(110,40,170,.1);transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s}
+.r4{padding:18px 10px 14px}
+.r4:hover,.mcard:hover{transform:translateY(-6px) scale(1.03);box-shadow:0 16px 34px rgba(255,61,154,.25)}
+.r4 .ring{width:92px;height:92px;margin:6px 0 14px}
+.r4 .av{width:92px;height:92px}
+.r4 .nm,.mcard .nm{font-weight:900;font-size:14px;word-break:break-word}
+.pw{color:var(--muted);font-size:12px;margin-top:4px;font-weight:700}
+
+/* VS */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{font:inherit;font-size:13px;font-weight:900;color:var(--soft);background:#fff;border:0;border-radius:999px;padding:9px 14px;cursor:pointer;box-shadow:0 4px 12px rgba(110,40,170,.1);transition:transform .2s}
+.tabs button:hover{transform:translateY(-2px)}
+.tabs button.on{color:#fff;background:linear-gradient(90deg,var(--pink),var(--lilac));box-shadow:0 8px 20px rgba(255,61,154,.35)}
+.tabs button.off{opacity:.5}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.vsgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.list{display:flex;flex-direction:column;gap:7px}
+.row{display:grid;grid-template-columns:30px 44px 1fr auto;align-items:center;gap:10px;padding:7px 12px 7px 8px;border-radius:999px;background:#fff;position:relative;overflow:hidden;cursor:pointer;box-shadow:0 4px 12px rgba(110,40,170,.07);transition:transform .2s}
+.row:hover{transform:translateX(4px)}
+.row .bar-fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,rgba(255,61,154,.2),rgba(31,182,232,.12));z-index:0;border-radius:999px}
+.row>*{position:relative;z-index:1}
+.row .av{width:44px;height:44px;border-width:2px}
+.row .pos{font-weight:950;color:var(--muted);text-align:center;font-size:15px}
+.row:nth-child(1) .pos::after{content:"🥇"}.row:nth-child(2) .pos::after{content:"🥈"}.row:nth-child(3) .pos::after{content:"🥉"}
+.row:nth-child(-n+3) .pos{font-size:0}.row:nth-child(-n+3) .pos::after{font-size:20px}
+.row .nm{font-weight:850;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .pts{font-weight:950;font-variant-numeric:tabular-nums}
+.ok{color:var(--green)}.low{color:var(--rose)}
+h3{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--pink);margin:0 0 10px;font-weight:950}
+.empty{color:var(--muted);padding:26px;text-align:center;border:2px dashed rgba(139,92,246,.3);border-radius:18px;font-weight:700;background:rgba(255,255,255,.5)}
+.note{padding:10px 14px;background:#fff0f8;border-radius:14px;margin-bottom:14px;color:var(--soft);font-size:14px;white-space:pre-wrap;border-left:5px solid var(--pink)}
+
+/* Desert Storm */
+.dsgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.team{padding:20px;border-radius:20px;background:#fff;box-shadow:0 8px 22px rgba(110,40,170,.1)}
+.team .tn{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.team .tn strong{font-size:22px;font-weight:950}
+.when{font-size:15px;font-weight:850}
+.when small{display:block;color:var(--muted);font-weight:700;font-size:12px;margin-top:3px}
+.faces{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pchip{display:flex;align-items:center;gap:7px;padding:3px 11px 3px 3px;border-radius:999px;background:#f6efff;font-size:13px;font-weight:800;cursor:pointer;transition:transform .2s}
+.pchip:hover{transform:scale(1.05)}
+.pchip .av{width:30px;height:30px;border-width:2px}
+.pchip.cmd{background:#fff4d6}
+.pchip.in{background:#e3fbef;box-shadow:inset 0 0 0 2px rgba(18,196,122,.45)}
+
+/* members */
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+input[type=search]{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:#fff;border:2px solid rgba(139,92,246,.25);border-radius:999px;padding:10px 16px;min-width:230px;outline:none}
+input[type=search]:focus{border-color:var(--pink)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.mcard{padding:16px 8px 13px}
+.mcard .av{width:96px;height:96px;margin-bottom:10px}
+.mcard .vs{font-size:11.5px;color:var(--muted);margin-top:5px;font-weight:700}
+
+/* member card (popup) */
+.modal{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:20px;background:rgba(60,20,90,.35);backdrop-filter:blur(8px)}
+.modal.open{display:grid}
+.mbox{position:relative;width:min(420px,100%);border-radius:28px;padding:30px 26px 24px;text-align:center;animation:pop .35s cubic-bezier(.3,1.5,.5,1);
+  background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#ff3d9a,#8b5cf6,#1fb6e8,#ff3d9a) border-box;border:3px solid transparent;box-shadow:0 30px 80px rgba(80,20,130,.35)}
+.mbox .ring{width:200px;height:200px;margin:8px auto 18px}
+.mbox .ring .av{width:200px;height:200px;border-width:4px}
+.mbox .nm{font-size:24px;font-weight:950;word-break:break-word}
+.mbox .close{position:absolute;top:12px;right:14px;border:0;background:#f6efff;color:var(--soft);font-size:20px;width:36px;height:36px;border-radius:50%;cursor:pointer;font-weight:900}
+.mstats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;text-align:left}
+.mstats .chip{box-shadow:none;background:#f8f3ff}
+.mdays{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:12px}
+.mdays div{background:#f8f3ff;border-radius:10px;padding:6px 2px;font-size:11px;font-weight:800;color:var(--muted)}
+.mdays b{display:block;color:var(--ink);font-size:12px}
+.mdays .ok b{color:var(--green)}.mdays .low b{color:var(--rose)}
+footer{position:relative;z-index:2;color:var(--soft);font-size:12.5px;text-align:center;padding:30px 20px 50px;line-height:1.7;font-weight:600}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr}.hero .right{display:none}
+  .leaders,.vsgrid,.dsgrid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  nav{display:none}
+  .pad{padding:20px}
+  .mgrid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+  .mcard .av{width:80px;height:80px}
+}
+</style>
+</head>
+<body>
+<div class="particles" id="particles"></div>
+<div id="floaties"></div>
+
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="#top"><span class="face" data-face="0"></span>IGP-<b>S31</b></a>
+    <nav>
+      <a href="#leaders" data-t="Leaders"></a>
+      <a href="#vs" data-t="VS week"></a>
+      <a href="#ds" data-t="Desert Storm"></a>
+      <a href="#members" data-t="All members"></a>
+    </nav>
+    <select id="lang" aria-label="Language"></select>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <section>
+    <div class="deck glow hero">
+      <div class="left">
+        <span class="tag" id="heroTag"></span>
+        <h1>IGP-<b>S31</b></h1>
+        <div class="motto" id="motto"></div>
+        <p id="heroText"></p>
+        <div class="chips" id="heroChips"></div>
+      </div>
+      <div class="right">
+        <div class="orbit"></div>
+        <svg class="mascot" viewBox="0 0 200 200" aria-hidden="true">
+          <defs><radialGradient id="mg" cx="40%" cy="35%"><stop offset="0" stop-color="#ffd1ea"/><stop offset=".6" stop-color="#ff7fc0"/><stop offset="1" stop-color="#d9408f"/></radialGradient></defs>
+          <path d="M40 70 L52 18 L86 52 Z" fill="#ff7fc0"/><path d="M160 70 L148 18 L114 52 Z" fill="#ff7fc0"/>
+          <path d="M50 58 L56 32 L74 50 Z" fill="#ffd1ea"/><path d="M150 58 L144 32 L126 50 Z" fill="#ffd1ea"/>
+          <circle cx="100" cy="110" r="72" fill="url(#mg)"/>
+          <circle cx="100" cy="110" r="72" fill="none" stroke="#39c7f5" stroke-width="2" stroke-dasharray="6 10" opacity=".7"/>
+          <g class="eye"><ellipse cx="74" cy="104" rx="11" ry="14" fill="#05070b"/><circle cx="78" cy="98" r="4" fill="#fff"/></g>
+          <g class="eye"><ellipse cx="126" cy="104" rx="11" ry="14" fill="#05070b"/><circle cx="130" cy="98" r="4" fill="#fff"/></g>
+          <ellipse cx="58" cy="128" rx="10" ry="6" fill="#ff4d6d" opacity=".55"/><ellipse cx="142" cy="128" rx="10" ry="6" fill="#ff4d6d" opacity=".55"/>
+          <path d="M90 128 q5 6 10 0 q5 6 10 0" stroke="#05070b" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <path d="M150 160 l6 -14 l6 14 l14 6 l-14 6 l-6 14 l-6 -14 l-14 -6 z" fill="#ffd166"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="leaders">
+    <h2><span class="face" data-face="1"></span><span data-t="Leaders"></span></h2>
+    <p class="sub" data-t="The alliance leader and officers."></p>
+    <div class="leaders">
+      <div class="deck glow r5" id="r5"></div>
+      <div class="deck"><div class="r4grid" id="r4"></div></div>
+    </div>
+  </section>
+
+  <section id="vs">
+    <div class="deck glow pad">
+      <h2><span class="face" data-face="2"></span><span data-t="VS week"></span></h2>
+      <p class="sub" id="vsSub"></p>
+      <div id="vsNote"></div>
+      <div class="tabs" id="vsTabs"></div>
+      <div class="stats" id="vsStats"></div>
+      <div class="vsgrid">
+        <div><h3 id="vsTopTitle"></h3><div class="list" id="vsTop"></div></div>
+        <div><h3 data-t="Points this week"></h3><div class="list" id="vsWeek"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ds">
+    <div class="deck glow pad">
+      <h2><span class="face" data-face="3"></span><span data-t="Desert Storm"></span></h2>
+      <p class="sub" id="dsSub"></p>
+      <div id="dsBody"></div>
+    </div>
+  </section>
+
+  <section id="members">
+    <div class="deck pad">
+      <h2><span class="face" data-face="4"></span><span data-t="All members"></span></h2>
+      <p class="sub" id="memSub"></p>
+      <div class="tools">
+        <input type="search" id="q">
+        <div class="tabs" id="rankTabs" style="margin:0"></div>
+      </div>
+      <div class="mgrid" id="mgrid"></div>
+    </div>
+  </section>
+</main>
+<footer id="foot"></footer>
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+
+<script>
+const D = {"alliance":{"tag":"IGp","name":"いわぽよ premium","server":31,"motto":"美少女魔法戦士"},"built_utc":"2026-12-21T14:59:04+00:00","members_utc":"2026-12-21T14:28:34+00:00","vs_utc":"2026-12-21T14:28:05.880000+00:00","server_utc_offset":-2,"current_week":"2026-12-21","today":"mon","days":["mon","tue","wed","thu","fri","sat"],"members":[{"id":"3379b0b70970","name":"いわぽよiwapoyo","rank":5,"role":null,"power":757278477,"pic":"img/3379b0b70970.webp","seed":4706772},{"id":"c6a23902596b","name":"さとSato","rank":4,"role":2,"power":533372830,"pic":"img/c6a23902596b.webp","seed":16150475},{"id":"0a6b3acc2ab7","name":"NoTypoyo","rank":4,"role":3,"power":492988069,"pic":"img/0a6b3acc2ab7.webp","seed":5520504},{"id":"ba3cfad551ed","name":"Jennyෆジェニー","rank":4,"role":null,"power":464627184,"pic":"img/ba3cfad551ed.webp","seed":16086279},{"id":"126f99e89668","name":"Shochi しょーち","rank":4,"role":null,"power":460370833,"pic":"img/126f99e89668.webp","seed":15950804},{"id":"265e14759e5b","name":"우태ㅡWooTae","rank":4,"role":null,"power":452648001,"pic":"img/265e14759e5b.webp","seed":7165535},{"id":"1b0438746ec4","name":"inuいぬぬ","rank":4,"role":4,"power":438280539,"pic":"img/1b0438746ec4.webp","seed":2180274},{"id":"df310b763f0e","name":"まっぴー mappy","rank":4,"role":1,"power":414942920,"pic":"img/df310b763f0e.webp","seed":5641567},{"id":"56943871df6c","name":"ボギー bogey","rank":4,"role":null,"power":398499300,"pic":"img/56943871df6c.webp","seed":12420366},{"id":"099f40a97cc1","name":"Maybach","rank":4,"role":null,"power":377025764,"pic":"img/099f40a97cc1.webp","seed":16667161},{"id":"c37f112a9f62","name":"tyrant 暴君","rank":4,"role":null,"power":348947701,"pic":"img/c37f112a9f62.webp","seed":10863890},{"id":"0edef80e7aa5","name":"DJMAY","rank":3,"role":null,"power":521710595,"pic":"img/0edef80e7aa5.webp","seed":11083679},{"id":"d9dd87d41342","name":"ごまgomaØ","rank":3,"role":null,"power":507775698,"pic":"img/d9dd87d41342.webp","seed":8365494},{"id":"eac3bc11aa14","name":"yuzoyuzo","rank":3,"role":null,"power":507386520,"pic":"img/eac3bc11aa14.webp","seed":7934960},{"id":"a1cc8ccd0907","name":"ひろし510","rank":3,"role":null,"power":503549234,"pic":"img/a1cc8ccd0907.webp","seed":2165144},{"id":"7c14dcb5ef7f","name":"老子Andy","rank":3,"role":null,"power":497099540,"pic":null,"seed":13749649},{"id":"1345e2872569","name":"JEFF ᴼʳᶻ","rank":3,"role":null,"power":494795420,"pic":null,"seed":13655942},{"id":"c16856df77a1","name":"BlkBrd","rank":3,"role":null,"power":482319920,"pic":"img/c16856df77a1.webp","seed":3388766},{"id":"f5a0d7ca3b5e","name":"〆こま〆Coma〆","rank":3,"role":null,"power":481151916,"pic":"img/f5a0d7ca3b5e.webp","seed":3378223},{"id":"d46e0e4b0b77","name":"Priv4cy","rank":3,"role":null,"power":475810430,"pic":"img/d46e0e4b0b77.webp","seed":12479693},{"id":"a197776764f3","name":"デスモイドDT","rank":3,"role":null,"power":474815327,"pic":"img/a197776764f3.webp","seed":3899010},{"id":"bb65bbc75d1e","name":"ぷるーと pluto","rank":3,"role":null,"power":474446796,"pic":"img/bb65bbc75d1e.webp","seed":8241490},{"id":"3024a078e999","name":"Yakko","rank":3,"role":null,"power":472905686,"pic":"img/3024a078e999.webp","seed":3051330},{"id":"e050c6614eeb","name":"공습 Airraid","rank":3,"role":null,"power":463393303,"pic":"img/e050c6614eeb.webp","seed":3284892},{"id":"2de8eb420da7","name":"マスターさんmt","rank":3,"role":null,"power":460578342,"pic":"img/2de8eb420da7.webp","seed":2166818},{"id":"bff439dbaa50","name":"mso","rank":3,"role":null,"power":459282062,"pic":"img/bff439dbaa50.webp","seed":7192696},{"id":"7dd330b054ee","name":"A J A","rank":3,"role":null,"power":453154965,"pic":"img/7dd330b054ee.webp","seed":889163},{"id":"25e3024ee203","name":"linkinl","rank":3,"role":null,"power":452972065,"pic":"img/25e3024ee203.webp","seed":3121112},{"id":"4386ca7a5a0e","name":"Himaちぇる","rank":3,"role":null,"power":451732115,"pic":"img/4386ca7a5a0e.webp","seed":5901918},{"id":"83487642bcfc","name":"もみじmomiji","rank":3,"role":null,"power":451724669,"pic":"img/83487642bcfc.webp","seed":9062102},{"id":"01b72a92d628","name":"yuureivivek","rank":3,"role":null,"power":450906363,"pic":"img/01b72a92d628.webp","seed":7416217},{"id":"f26a5a9a7d99","name":"Bsmetal","rank":3,"role":null,"power":448385491,"pic":"img/f26a5a9a7d99.webp","seed":4504196},{"id":"67511700a7d8","name":"hiro07x","rank":3,"role":null,"power":444417430,"pic":"img/67511700a7d8.webp","seed":13947380},{"id":"f566e5c88f33","name":"〆Libre Sammy〆","rank":3,"role":null,"power":443640797,"pic":"img/f566e5c88f33.webp","seed":7325525},{"id":"5ae70a507c51","name":"M a k i m a","rank":3,"role":null,"power":441165367,"pic":"img/5ae70a507c51.webp","seed":14358888},{"id":"ce7dd508a7e9","name":"ラピスLapis","rank":3,"role":null,"power":440963238,"pic":"img/ce7dd508a7e9.webp","seed":13041921},{"id":"867c5904abbe","name":"Ｃｈｕｍ","rank":3,"role":null,"power":436007868,"pic":"img/867c5904abbe.webp","seed":7516570},{"id":"20fdb5f5528c","name":"shingoroo","rank":3,"role":null,"power":435451839,"pic":"img/20fdb5f5528c.webp","seed":16708106},{"id":"2cc1812c5b20","name":"Uchiha Madaraෆ","rank":3,"role":null,"power":429762009,"pic":"img/2cc1812c5b20.webp","seed":7936027},{"id":"c47c3448f7ca","name":"kushin","rank":3,"role":null,"power":426641815,"pic":"img/c47c3448f7ca.webp","seed":14472933},{"id":"357f90df17f2","name":"بلا بنطالOs","rank":3,"role":null,"power":425106970,"pic":"img/357f90df17f2.webp","seed":1441929},{"id":"e119ffd2b158","name":"diuks is back","rank":3,"role":null,"power":423788701,"pic":"img/e119ffd2b158.webp","seed":2456456},{"id":"fbd19e34bf08","name":"CHICKENTOWN","rank":3,"role":null,"power":422505165,"pic":"img/fbd19e34bf08.webp","seed":7602461},{"id":"4b3d3e5fb8d5","name":"senachun","rank":3,"role":null,"power":422326553,"pic":"img/4b3d3e5fb8d5.webp","seed":13070942},{"id":"ec042a854189","name":"カミケンkamiken","rank":3,"role":null,"power":417895278,"pic":"img/ec042a854189.webp","seed":12607541},{"id":"bb08f30ce88c","name":"YJie In The House","rank":3,"role":null,"power":417485258,"pic":"img/bb08f30ce88c.webp","seed":12171079},{"id":"305e88c429f3","name":"pilotパイロット","rank":3,"role":null,"power":416032232,"pic":"img/305e88c429f3.webp","seed":8968564},{"id":"a0399b96f089","name":"kakiokoかきおこ","rank":3,"role":null,"power":414760549,"pic":"img/a0399b96f089.webp","seed":6372497},{"id":"b53b8879946e","name":"coccoｺｯｺcocco","rank":3,"role":null,"power":413392496,"pic":"img/b53b8879946e.webp","seed":11692486},{"id":"d6ee64d2a1f1","name":"亗 DIABLO 亗","rank":3,"role":null,"power":412258035,"pic":"img/d6ee64d2a1f1.webp","seed":12206915},{"id":"e6c556a5b7c3","name":"TuNg","rank":3,"role":null,"power":411646638,"pic":"img/e6c556a5b7c3.webp","seed":8391995},{"id":"9d8f297b9c95","name":"haruruna","rank":3,"role":null,"power":411577978,"pic":"img/9d8f297b9c95.webp","seed":130969},{"id":"c8c193bad114","name":"カレーcurry","rank":3,"role":null,"power":411500401,"pic":"img/c8c193bad114.webp","seed":6603646},{"id":"5e92a36fe62d","name":"Neron L","rank":3,"role":null,"power":408825243,"pic":"img/5e92a36fe62d.webp","seed":3060534},{"id":"2bec93400a3d","name":"TirMcDohl","rank":3,"role":null,"power":404856355,"pic":"img/2bec93400a3d.webp","seed":7830328},{"id":"718f38ac9f0b","name":"Gorigori","rank":3,"role":null,"power":403804143,"pic":"img/718f38ac9f0b.webp","seed":3602030},{"id":"aa4df33d21e8","name":"The Coin Man","rank":3,"role":null,"power":402126453,"pic":"img/aa4df33d21e8.webp","seed":8425902},{"id":"5b50b6a1ef95","name":"Tiger Jaeny","rank":3,"role":null,"power":401957110,"pic":null,"seed":12592416},{"id":"315bd60833bb","name":"ぐでこまGUDECOMA","rank":3,"role":null,"power":400920629,"pic":"img/315bd60833bb.webp","seed":11929417},{"id":"c035388a7b8e","name":"Hungry Piranha","rank":3,"role":null,"power":399089206,"pic":"img/c035388a7b8e.webp","seed":14507850},{"id":"9fe71b1c486a","name":"Reback97","rank":3,"role":null,"power":397764836,"pic":"img/9fe71b1c486a.webp","seed":16639160},{"id":"9c3c19ccb605","name":"ᴵᴺᴬ ErwinCan97","rank":3,"role":null,"power":397749849,"pic":"img/9c3c19ccb605.webp","seed":8805143},{"id":"d611d88c9619","name":"三toshi三","rank":3,"role":null,"power":392112965,"pic":"img/d611d88c9619.webp","seed":14396095},{"id":"25656cb30185","name":"vivitaro1 ビビ","rank":3,"role":null,"power":391746991,"pic":"img/25656cb30185.webp","seed":10340168},{"id":"25ccf64cb37a","name":"Hidepoko","rank":3,"role":null,"power":391283807,"pic":"img/25ccf64cb37a.webp","seed":7755852},{"id":"ab4ac72a7bfa","name":"Angelbaby","rank":3,"role":null,"power":389737658,"pic":null,"seed":12051662},{"id":"17faba5143a1","name":"KILLERCHUCK","rank":3,"role":null,"power":389161922,"pic":"img/17faba5143a1.webp","seed":7137436},{"id":"8f5a08ea312b","name":"ゴゴMia","rank":3,"role":null,"power":388431908,"pic":"img/8f5a08ea312b.webp","seed":11172442},{"id":"068a37728705","name":"orekin","rank":3,"role":null,"power":388365274,"pic":"img/068a37728705.webp","seed":7635464},{"id":"73b95ec0c03a","name":"Euro R","rank":3,"role":null,"power":388008819,"pic":"img/73b95ec0c03a.webp","seed":13144080},{"id":"0c7bb22627a2","name":"いちもっつ 1mo2","rank":3,"role":null,"power":384375374,"pic":"img/0c7bb22627a2.webp","seed":7129490},{"id":"21faec1bdbc5","name":"ryoyuiaya335ᵞ","rank":3,"role":null,"power":383583834,"pic":"img/21faec1bdbc5.webp","seed":13562728},{"id":"1ad7215f0b7a","name":"xMALFOYx","rank":3,"role":null,"power":383388818,"pic":"img/1ad7215f0b7a.webp","seed":829789},{"id":"993c2293cbcb","name":"不在小心","rank":3,"role":null,"power":382121050,"pic":null,"seed":1681621},{"id":"14cdc7989c5b","name":"ねごむ negomU","rank":3,"role":null,"power":381605917,"pic":"img/14cdc7989c5b.webp","seed":10679824},{"id":"94cecdb5fdd4","name":"지방곰FB","rank":3,"role":null,"power":375563910,"pic":"img/94cecdb5fdd4.webp","seed":13511375},{"id":"6a22055b1f2a","name":"まじゃん ᴍᴊ","rank":3,"role":null,"power":374434470,"pic":"img/6a22055b1f2a.webp","seed":9671714},{"id":"7e3cb435f477","name":"ZUNだもん","rank":3,"role":null,"power":369092167,"pic":"img/7e3cb435f477.webp","seed":13997982},{"id":"dd9fa4679f62","name":"말로MALO","rank":3,"role":null,"power":365036960,"pic":"img/dd9fa4679f62.webp","seed":9735863},{"id":"67200a182544","name":"天山tenzan","rank":3,"role":null,"power":364759329,"pic":"img/67200a182544.webp","seed":13379351},{"id":"40b087efd7a4","name":"紗栄香saeka","rank":3,"role":null,"power":360470875,"pic":"img/40b087efd7a4.webp","seed":1245679},{"id":"0f30f8bb22dc","name":"アセルス Asellus","rank":3,"role":null,"power":359895466,"pic":"img/0f30f8bb22dc.webp","seed":15923684},{"id":"1b4710672e3f","name":"Hamtora はむとら","rank":3,"role":null,"power":351911728,"pic":"img/1b4710672e3f.webp","seed":13227943},{"id":"2daa14c2856b","name":"幸運星    Lucky","rank":3,"role":null,"power":345381699,"pic":"img/2daa14c2856b.webp","seed":1826060},{"id":"bd8ba6df0185","name":"MIZUSAWA NATSUMI","rank":3,"role":null,"power":332339917,"pic":"img/bd8ba6df0185.webp","seed":7156480},{"id":"208ea8a8a63d","name":"追追","rank":3,"role":null,"power":331686984,"pic":"img/208ea8a8a63d.webp","seed":13917590},{"id":"efb3a569d2af","name":"heidodol","rank":3,"role":null,"power":310167370,"pic":"img/efb3a569d2af.webp","seed":5118494},{"id":"28dd72d8e865","name":"トンヌラ Tonnura","rank":3,"role":null,"power":294344025,"pic":"img/28dd72d8e865.webp","seed":8010554},{"id":"7a62462c6c6d","name":"Sparkingball","rank":3,"role":null,"power":209972886,"pic":"img/7a62462c6c6d.webp","seed":4827637},{"id":"2f5508f63910","name":"LuckyAlways999","rank":2,"role":null,"power":369802307,"pic":"img/2f5508f63910.webp","seed":14672795},{"id":"d082c87e828a","name":"리퍼 Ripper2305Fku","rank":2,"role":null,"power":334170462,"pic":null,"seed":12042439},{"id":"ab59759f3c21","name":"osobaten","rank":2,"role":null,"power":304397103,"pic":"img/ab59759f3c21.webp","seed":12876616},{"id":"42c6712850b1","name":"Remiorom3n","rank":1,"role":null,"power":365711142,"pic":"img/42c6712850b1.webp","seed":4057458},{"id":"344801ab34df","name":"Priv4cy Mini","rank":1,"role":null,"power":276232839,"pic":"img/344801ab34df.webp","seed":10893563},{"id":"1da95e7e8d2f","name":"TaeTae jr","rank":1,"role":null,"power":240025657,"pic":"img/1da95e7e8d2f.webp","seed":6662819},{"id":"8b853fc9db93","name":"라영이","rank":1,"role":null,"power":206766681,"pic":null,"seed":1256757}],"weeks":[{"week_start":"2026-12-21","kind":"normal","note":"","targets":{"mon":7200000,"tue":7200000,"wed":7200000,"thu":7200000,"fri":7200000,"sat":7200000},"elapsed_days":["mon"],"captured_days":["mon"],"has_weekly_tab":true,"rows":[{"id":"305e88c429f3","name":"pilotパイロット","days":{"mon":5035973,"week":4248473},"total":5035973,"prev":null},{"id":"40b087efd7a4","name":"紗栄香saeka","days":{"mon":55533022,"week":41220240},"total":55533022,"prev":null},{"id":"aa4df33d21e8","name":"The Coin Man","days":{"mon":26126563,"week":1781250},"total":26126563,"prev":null},{"id":"7c14dcb5ef7f","name":"老子Andy","days":{"mon":6022713,"week":2311334},"total":6022713,"prev":null},{"id":"c6a23902596b","name":"さとSato","days":{"mon":6564164,"week":5398376},"total":6564164,"prev":null},{"id":"0edef80e7aa5","name":"DJMAY","days":{"mon":3148458,"week":3129708},"total":3148458,"prev":null},{"id":"d6ee64d2a1f1","name":"亗 DIABLO 亗","days":{"mon":19791421,"week":19373296},"total":19791421,"prev":null},{"id":"f566e5c88f33","name":"〆Libre Sammy〆","days":{"mon":8109699,"week":3417316},"total":8109699,"prev":null},{"id":"9d8f297b9c95","name":"haruruna","days":{"mon":7078208,"week":4611269},"total":7078208,"prev":null},{"id":"068a37728705","name":"orekin","days":{"mon":2558920,"week":940795},"total":2558920,"prev":null},{"id":"7e3cb435f477","name":"ZUNだもん","days":{"mon":10410354,"week":75000},"total":10410354,"prev":null},{"id":"14cdc7989c5b","name":"ねごむ negomU","days":{"mon":2750625,"week":2229375},"total":2750625,"prev":null},{"id":"efb3a569d2af","name":"heidodol","days":{"mon":3115748,"week":2170820},"total":3115748,"prev":null},{"id":"25e3024ee203","name":"linkinl","days":{"mon":7503125,"week":7503125},"total":7503125,"prev":null},{"id":"a197776764f3","name":"デスモイドDT","days":{"mon":29655379,"week":24512474},"total":29655379,"prev":null},{"id":"7a62462c6c6d","name":"Sparkingball","days":{"mon":2918384,"week":740500},"total":2918384,"prev":null},{"id":"0c7bb22627a2","name":"いちもっつ 1mo2","days":{"mon":9350674,"week":6174496},"total":9350674,"prev":null},{"id":"099f40a97cc1","name":"Maybach","days":{"mon":5027691,"week":3637936},"total":5027691,"prev":null},{"id":"2daa14c2856b","name":"幸運星    Lucky","days":{"mon":3076683,"week":2347115},"total":3076683,"prev":null},{"id":"7dd330b054ee","name":"A J A","days":{"mon":7911251,"week":1631250},"total":7911251,"prev":null},{"id":"f26a5a9a7d99","name":"Bsmetal","days":{"mon":25141251,"week":24736251},"total":25141251,"prev":null},{"id":"315bd60833bb","name":"ぐでこまGUDECOMA","days":{"mon":4909688,"week":3614063},"total":4909688,"prev":null},{"id":"73b95ec0c03a","name":"Euro R","days":{"mon":10054951,"week":9963606},"total":10054951,"prev":null},{"id":"4b3d3e5fb8d5","name":"senachun","days":{"mon":5793033,"week":5363658},"total":5793033,"prev":null},{"id":"1345e2872569","name":"JEFF ᴼʳᶻ","days":{"mon":5172188,"week":4125938},"total":5172188,"prev":null},{"id":"126f99e89668","name":"Shochi しょーち","days":{"mon":2290780,"week":896250},"total":2290780,"prev":null},{"id":"867c5904abbe","name":"Ｃｈｕｍ","days":{"mon":6448657,"week":4844434},"total":6448657,"prev":null},{"id":"2cc1812c5b20","name":"Uchiha Madaraෆ","days":{"mon":31155000,"week":19348750},"total":31155000,"prev":null},{"id":"67511700a7d8","name":"hiro07x","days":{"mon":11678438},"total":11678438,"prev":null},{"id":"bb65bbc75d1e","name":"ぷるーと pluto","days":{"mon":2619171,"week":2036046},"total":2619171,"prev":null},{"id":"ce7dd508a7e9","name":"ラピスLapis","days":{"mon":4020734,"week":2176916},"total":4020734,"prev":null},{"id":"83487642bcfc","name":"もみじmomiji","days":{"mon":2574375,"week":1828125},"total":2574375,"prev":null},{"id":"c8c193bad114","name":"カレーcurry","days":{"mon":12184818,"week":12171693},"total":12184818,"prev":null},{"id":"c035388a7b8e","name":"Hungry Piranha","days":{"mon":29909063,"week":24950313},"total":29909063,"prev":null},{"id":"718f38ac9f0b","name":"Gorigori","days":{"mon":3453991,"week":931500},"total":3453991,"prev":null},{"id":"42c6712850b1","name":"Remiorom3n","days":{"mon":60597264,"week":75000},"total":60597264,"prev":null},{"id":"ab4ac72a7bfa","name":"Angelbaby","days":{"mon":43479726,"week":43074726},"total":43479726,"prev":null},{"id":"e119ffd2b158","name":"diuks is back","days":{"mon":20155063,"week":19306625},"total":20155063,"prev":null},{"id":"d082c87e828a","name":"리퍼 Ripper2305Fku","days":{"mon":11853750},"total":11853750,"prev":null},{"id":"bb08f30ce88c","name":"YJie In The House","days":{"mon":18738125,"week":18711875},"total":18738125,"prev":null},{"id":"f5a0d7ca3b5e","name":"〆こま〆Coma〆","days":{"mon":7674375},"total":7674375,"prev":null},{"id":"8f5a08ea312b","name":"ゴゴMia","days":{"mon":7738262,"week":7738262},"total":7738262,"prev":null},{"id":"56943871df6c","name":"ボギー bogey","days":{"mon":2789048,"week":2301548},"total":2789048,"prev":null},{"id":"d46e0e4b0b77","name":"Priv4cy","days":{"mon":15108011,"week":1522527},"total":15108011,"prev":null},{"id":"ba3cfad551ed","name":"Jennyෆジェニー","days":{"mon":5014125,"week":4457250},"total":5014125,"prev":null},{"id":"c16856df77a1","name":"BlkBrd","days":{"mon":12009063,"week":11731563},"total":12009063,"prev":null},{"id":"17faba5143a1","name":"KILLERCHUCK","days":{"mon":17310779,"week":16894529},"total":17310779,"prev":null},{"id":"b53b8879946e","name":"coccoｺｯｺcocco","days":{"mon":32180706,"week":21670999},"total":32180706,"prev":null},{"id":"0a6b3acc2ab7","name":"NoTypoyo","days":{"mon":9813438,"week":7184688},"total":9813438,"prev":null},{"id":"c37f112a9f62","name":"tyrant 暴君","days":{"mon":7013125,"week":6600625},"total":7013125,"prev":null},{"id":"e050c6614eeb","name":"공습 Airraid","days":{"mon":2418750,"week":2394375},"total":2418750,"prev":null},{"id":"1ad7215f0b7a","name":"xMALFOYx","days":{"mon":26066251,"week":24415001},"total":26066251,"prev":null},{"id":"6a22055b1f2a","name":"まじゃん ᴍᴊ","days":{"mon":1706265,"week":1683750},"total":1706265,"prev":null},{"id":"5b50b6a1ef95","name":"Tiger Jaeny","days":{"mon":2420513,"week":1335000},"total":2420513,"prev":null},{"id":"ab59759f3c21","name":"osobaten","days":{"mon":1646250},"total":1646250,"prev":null},{"id":"357f90df17f2","name":"بلا بنطالOs","days":{"mon":0},"total":0,"prev":null},{"id":"993c2293cbcb","name":"不在小心","days":{"mon":429375},"total":429375,"prev":null},{"id":"344801ab34df","name":"Priv4cy Mini","days":{"mon":1151250},"total":1151250,"prev":null},{"id":"d611d88c9619","name":"三toshi三","days":{"mon":11727356,"week":9972731},"total":11727356,"prev":null},{"id":"9c3c19ccb605","name":"ᴵᴺᴬ ErwinCan97","days":{"mon":16198722,"week":16179972},"total":16198722,"prev":null},{"id":"a0399b96f089","name":"kakiokoかきおこ","days":{"mon":1296000,"week":1296000},"total":1296000,"prev":null},{"id":"20fdb5f5528c","name":"shingoroo","days":{"mon":6734063,"week":2857500},"total":6734063,"prev":null},{"id":"01b72a92d628","name":"yuureivivek","days":{"mon":28355626,"week":22549688},"total":28355626,"prev":null},{"id":"d9dd87d41342","name":"ごまgomaØ","days":{"mon":1796250,"week":991875},"total":1796250,"prev":null},{"id":"1b4710672e3f","name":"Hamtora はむとら","days":{"mon":25291686,"week":18909186},"total":25291686,"prev":null},{"id":"208ea8a8a63d","name":"追追","days":{"mon":4118576,"week":823125},"total":4118576,"prev":null},{"id":"25ccf64cb37a","name":"Hidepoko","days":{"mon":34255252,"week":5294237},"total":34255252,"prev":null},{"id":"a1cc8ccd0907","name":"ひろし510","days":{"mon":9167188,"week":3390938},"total":9167188,"prev":null},{"id":"dd9fa4679f62","name":"말로MALO","days":{"mon":49734654,"week":48965694},"total":49734654,"prev":null},{"id":"5ae70a507c51","name":"M a k i m a","days":{"mon":25053438,"week":24648438},"total":25053438,"prev":null},{"id":"2de8eb420da7","name":"マスターさんmt","days":{"mon":9378281,"week":8077198},"total":9378281,"prev":null},{"id":"5e92a36fe62d","name":"Neron L","days":{"mon":4088614,"week":2610375},"total":4088614,"prev":null},{"id":"4386ca7a5a0e","name":"Himaちぇる","days":{"mon":5971801,"week":1811250},"total":5971801,"prev":null},{"id":"c47c3448f7ca","name":"kushin","days":{"mon":10849675,"week":9352174},"total":10849675,"prev":null},{"id":"25656cb30185","name":"vivitaro1 ビビ","days":{"mon":2355000,"week":855000},"total":2355000,"prev":null},{"id":"1b0438746ec4","name":"inuいぬぬ","days":{"mon":33908001,"week":33488001},"total":33908001,"prev":null},{"id":"e6c556a5b7c3","name":"TuNg","days":{"mon":22014064,"week":21605314},"total":22014064,"prev":null},{"id":"ec042a854189","name":"カミケンkamiken","days":{"mon":9547188,"week":8559063},"total":9547188,"prev":null},{"id":"67200a182544","name":"天山tenzan","days":{"mon":2422113,"week":2422113},"total":2422113,"prev":null},{"id":"2bec93400a3d","name":"TirMcDohl","days":{"mon":17721897,"week":17320647},"total":17721897,"prev":null},{"id":"21faec1bdbc5","name":"ryoyuiaya335ᵞ","days":{"mon":19375106,"week":10772551},"total":19375106,"prev":null},{"id":"bff439dbaa50","name":"mso","days":{"mon":21392668,"week":2596619},"total":21392668,"prev":null},{"id":"94cecdb5fdd4","name":"지방곰FB","days":{"mon":4787745,"week":4350870},"total":4787745,"prev":null},{"id":"eac3bc11aa14","name":"yuzoyuzo","days":{"mon":0},"total":0,"prev":null},{"id":"0f30f8bb22dc","name":"アセルス Asellus","days":{"mon":4993125,"week":4987500},"total":4993125,"prev":null},{"id":"fbd19e34bf08","name":"CHICKENTOWN","days":{"mon":3369618,"week":1569375},"total":3369618,"prev":null},{"id":"3379b0b70970","name":"いわぽよiwapoyo","days":{"mon":5050342,"week":3727034},"total":5050342,"prev":null},{"id":"9fe71b1c486a","name":"Reback97","days":{"mon":26250012,"week":24389688},"total":26250012,"prev":null},{"id":"2f5508f63910","name":"LuckyAlways999","days":{"mon":11358750,"week":11358750},"total":11358750,"prev":null},{"id":"265e14759e5b","name":"우태ㅡWooTae","days":{"mon":0},"total":0,"prev":null},{"id":"df310b763f0e","name":"まっぴー mappy","days":{"mon":10204481,"week":9559063},"total":10204481,"prev":null},{"id":"bd8ba6df0185","name":"MIZUSAWA NATSUMI","days":{"mon":5140780,"week":4632655},"total":5140780,"prev":null},{"id":"8b853fc9db93","name":"라영이","days":{"mon":4388085,"week":1888125},"total":4388085,"prev":null},{"id":"28dd72d8e865","name":"トンヌラ Tonnura","days":{"mon":1430625,"week":1430625},"total":1430625,"prev":null},{"id":"1da95e7e8d2f","name":"TaeTae jr","days":{"mon":0},"total":0,"prev":null},{"id":"3024a078e999","name":"Yakko","days":{"mon":11189083,"week":2150645},"total":11189083,"prev":null}]}],"ds":[{"week_start":"2026-12-21","season":7,"teams":{"A":{"period":1,"start":1798196400000,"end":1798198200000,"prep":1798196100000,"assigned":0},"B":{"period":3,"start":1798246800000,"end":1798248600000,"prep":1798246500000,"assigned":0}},"periods":{"1":1798196400000,"3":1798246800000},"signup_close":1798077600000,"two_teams":true,"updated_at":"2026-12-21T13:40:18+00:00","players":[{"id":"305e88c429f3","name":"pilotパイロット","power":416031732,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"40b087efd7a4","name":"紗栄香saeka","power":360456193,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"aa4df33d21e8","name":"The Coin Man","power":402126453,"signed_up":true,"times":[1],"team":0,"commander":false},{"id":"7c14dcb5ef7f","name":"老子Andy","power":498166740,"signed_up":true,"times":[1],"team":0,"commander":false},{"id":"c6a23902596b","name":"さとSato","power":533372830,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"0edef80e7aa5","name":"DJMAY","power":521710595,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"d6ee64d2a1f1","name":"亗 DIABLO 亗","power":412785516,"signed_up":true,"times":[3],"team":0,"commander":false},{"id":"f566e5c88f33","name":"〆Libre Sammy〆","power":444742111,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"9d8f297b9c95","name":"haruruna","power":411535410,"signed_up":true,"times":[1],"team":0,"commander":false},{"id":"068a37728705","name":"orekin","power":388308234,"signed_up":true,"times":[3],"team":0,"commander":false},{"id":"7e3cb435f477","name":"ZUNだもん","power":369079767,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"14cdc7989c5b","name":"ねごむ negomU","power":384997037,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"efb3a569d2af","name":"heidodol","power":310110728,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"25e3024ee203","name":"linkinl","power":452972065,"signed_up":true,"times":[3],"team":0,"commander":false},{"id":"a197776764f3","name":"デスモイドDT","power":474815327,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"7a62462c6c6d","name":"Sparkingball","power":209972886,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"0c7bb22627a2","name":"いちもっつ 1mo2","power":384375374,"signed_up":true,"times":[1],"team":0,"commander":false},{"id":"099f40a97cc1","name":"Maybach","power":377025764,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"2daa14c2856b","name":"幸運星    Lucky","power":345381699,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"7dd330b054ee","name":"A J A","power":453154965,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"f26a5a9a7d99","name":"Bsmetal","power":448385491,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"315bd60833bb","name":"ぐでこまGUDECOMA","power":400920629,"signed_up":true,"times":[3],"team":0,"commander":false},{"id":"73b95ec0c03a","name":"Euro R","power":388010659,"signed_up":true,"times":[3],"team":0,"commander":false},{"id":"4b3d3e5fb8d5","name":"senachun","power":422310803,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"1345e2872569","name":"JEFF ᴼʳᶻ","power":494795420,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"126f99e89668","name":"Shochi しょーち","power":460370833,"signed_up":true,"times":[1],"team":0,"commander":false},{"id":"867c5904abbe","name":"Ｃｈｕｍ","power":436000468,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"2cc1812c5b20","name":"Uchiha Madaraෆ","power":433855709,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"67511700a7d8","name":"hiro07x","power":444417430,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"bb65bbc75d1e","name":"ぷるーと pluto","power":474435496,"signed_up":true,"times":[3],"team":0,"commander":false},{"id":"ce7dd508a7e9","name":"ラピスLapis","power":439246279,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"83487642bcfc","name":"もみじmomiji","power":451724669,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"c8c193bad114","name":"カレーcurry","power":411500401,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"c035388a7b8e","name":"Hungry Piranha","power":399088506,"signed_up":true,"times":[1,3],"team":0,"commander":false},{"id":"718f38ac9f0b","name":"Gorigori","power":403804143,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"42c6712850b1","name":"Remiorom3n","power":363221835,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"ab4ac72a7bfa","name":"Angelbaby","power":386244760,"signed_up":true,"times":[1,2,3],"team":0,"commander":false},{"id":"e119ffd2b158","name":"diuks is back","power":423788701,"signed_up":true,"times":[1],"team":0,"commander":false},{"id":"d082c87e828a","name":"리퍼 Ripper2305Fku","power":334170462,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"bb08f30ce88c","name":"YJie In The House","power":417485258,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"f5a0d7ca3b5e","name":"〆こま〆Coma〆","power":481077516,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"8f5a08ea312b","name":"ゴゴMia","power":388431908,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"56943871df6c","name":"ボギー bogey","power":398499300,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"d46e0e4b0b77","name":"Priv4cy","power":475810430,"signed_up":true,"times":[1],"team":0,"commander":false},{"id":"ba3cfad551ed","name":"Jennyෆジェニー","power":464627184,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"c16856df77a1","name":"BlkBrd","power":482319920,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"17faba5143a1","name":"KILLERCHUCK","power":389154122,"signed_up":true,"times":[3],"team":0,"commander":false},{"id":"b53b8879946e","name":"coccoｺｯｺcocco","power":413121846,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"0a6b3acc2ab7","name":"NoTypoyo","power":471982108,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"c37f112a9f62","name":"tyrant 暴君","power":348151509,"signed_up":true,"times":[3],"team":0,"commander":false},{"id":"e050c6614eeb","name":"공습 Airraid","power":463382003,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"1ad7215f0b7a","name":"xMALFOYx","power":383388818,"signed_up":true,"times":[3],"team":0,"commander":false},{"id":"6a22055b1f2a","name":"まじゃん ᴍᴊ","power":374434470,"signed_up":true,"times":[1,3],"team":0,"commander":false},{"id":"5b50b6a1ef95","name":"Tiger Jaeny","power":399104636,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"ab59759f3c21","name":"osobaten","power":302725131,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"357f90df17f2","name":"بلا بنطالOs","power":425106970,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"993c2293cbcb","name":"不在小心","power":382121050,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"344801ab34df","name":"Priv4cy Mini","power":276232839,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"d611d88c9619","name":"三toshi三","power":392112965,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"9c3c19ccb605","name":"ᴵᴺᴬ ErwinCan97","power":397710021,"signed_up":true,"times":[3],"team":0,"commander":false},{"id":"a0399b96f089","name":"kakiokoかきおこ","power":414760549,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"20fdb5f5528c","name":"shingoroo","power":435451839,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"01b72a92d628","name":"yuureivivek","power":451007563,"signed_up":true,"times":[3],"team":0,"commander":false},{"id":"d9dd87d41342","name":"ごまgomaØ","power":507797778,"signed_up":true,"times":[1],"team":0,"commander":false},{"id":"1b4710672e3f","name":"Hamtora はむとら","power":351683237,"signed_up":true,"times":[1],"team":0,"commander":false},{"id":"208ea8a8a63d","name":"追追","power":327132700,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"25ccf64cb37a","name":"Hidepoko","power":391119898,"signed_up":true,"times":[1],"team":0,"commander":false},{"id":"a1cc8ccd0907","name":"ひろし510","power":503549234,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"dd9fa4679f62","name":"말로MALO","power":371136800,"signed_up":true,"times":[1,2,3],"team":0,"commander":false},{"id":"5ae70a507c51","name":"M a k i m a","power":441165367,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"2de8eb420da7","name":"マスターさんmt","power":460618439,"signed_up":true,"times":[1],"team":0,"commander":false},{"id":"5e92a36fe62d","name":"Neron L","power":408585856,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"4386ca7a5a0e","name":"Himaちぇる","power":451732115,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"c47c3448f7ca","name":"kushin","power":426641815,"signed_up":true,"times":[3],"team":0,"commander":false},{"id":"25656cb30185","name":"vivitaro1 ビビ","power":391401991,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"1b0438746ec4","name":"inuいぬぬ","power":432870939,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"e6c556a5b7c3","name":"TuNg","power":411858238,"signed_up":true,"times":[1,3],"team":0,"commander":false},{"id":"ec042a854189","name":"カミケンkamiken","power":417895278,"signed_up":true,"times":[1],"team":0,"commander":false},{"id":"67200a182544","name":"天山tenzan","power":364759329,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"2bec93400a3d","name":"TirMcDohl","power":404833055,"signed_up":true,"times":[3],"team":0,"commander":false},{"id":"21faec1bdbc5","name":"ryoyuiaya335ᵞ","power":383422094,"signed_up":true,"times":[1],"team":0,"commander":false},{"id":"bff439dbaa50","name":"mso","power":459283902,"signed_up":true,"times":[3],"team":0,"commander":false},{"id":"94cecdb5fdd4","name":"지방곰FB","power":375563910,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"eac3bc11aa14","name":"yuzoyuzo","power":507386520,"signed_up":true,"times":[1],"team":0,"commander":false},{"id":"0f30f8bb22dc","name":"アセルス Asellus","power":359895466,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"fbd19e34bf08","name":"CHICKENTOWN","power":422400541,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"3379b0b70970","name":"いわぽよiwapoyo","power":757559997,"signed_up":false,"times":[],"team":1,"commander":false},{"id":"9fe71b1c486a","name":"Reback97","power":398561382,"signed_up":true,"times":[3],"team":0,"commander":false},{"id":"2f5508f63910","name":"LuckyAlways999","power":369802307,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"265e14759e5b","name":"우태ㅡWooTae","power":452197201,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"df310b763f0e","name":"まっぴー mappy","power":414942920,"signed_up":true,"times":[1],"team":0,"commander":false},{"id":"bd8ba6df0185","name":"MIZUSAWA NATSUMI","power":332339540,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"8b853fc9db93","name":"라영이","power":205644631,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"28dd72d8e865","name":"トンヌラ Tonnura","power":294305625,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"1da95e7e8d2f","name":"TaeTae jr","power":193822575,"signed_up":false,"times":[],"team":0,"commander":false},{"id":"3024a078e999","name":"Yakko","power":472904186,"signed_up":false,"times":[],"team":0,"commander":false}]}]};
+const LANGS = [["en","English"],["ja","日本語"],["zh-Hans","简体中文"],["zh-Hant","繁體中文"],["ko","한국어"]];
+const I18N = {
+ ja:{"Leaders":"リーダー","VS week":"VS週間","Desert Storm":"デザートストーム","All members":"全メンバー","The alliance leader and officers.":"同盟の盟主と幹部たち。",
+  "Alliance leader":"盟主","Members":"メンバー","Officers":"幹部","Server":"サーバー","Alliance VS today":"今日の同盟VS","Updated":"更新",
+  "Week of {0}":"{0}の週","Push week":"プッシュ週","Save week":"セーブ週","Normal week":"通常週",
+  "Mon":"月","Tue":"火","Wed":"水","Thu":"木","Fri":"金","Sat":"土","Week":"週間",
+  "Alliance points":"同盟ポイント","Members scored":"得点したメンバー","Hit target":"目標達成","Daily target":"1日の目標","No target":"目標なし",
+  "Top 10 · {0}":"トップ10・{0}","Points this week":"今週のポイント","Not played yet":"まだ始まっていません",
+  "Not recorded yet. Opening VS → Ranking in the game updates this.":"まだ記録がありません。ゲームでVS → ランキングを開くと更新されます。",
+  "No VS data yet":"VSデータはまだありません","Team A":"チームA","Team B":"チームB","Prep":"準備","Signed up":"参加登録","Sign-up closes":"登録締切",
+  "Teams not picked yet":"チームはまだ未決定","{0} signed up for this time":"この時間に{0}人が登録","Commander":"指揮官","No Desert Storm data yet":"デザートストームのデータはまだありません",
+  "Season {0} · week of {1}":"シーズン{0}・{1}の週","Your time":"あなたの時間","Server time":"サーバー時間","Search name":"名前で検索","All":"全員",
+  "{0} members, newest list from {1}":"{0}人・最新リスト {1}","this week":"今週","Picture hidden":"画像非表示",
+  "Data comes straight from the game, recorded on an officer's PC. Read-only.":"データはゲームから直接、幹部のPCで記録しています。閲覧専用です。",
+  "Times are shown in your time zone ({0}). Server time is UTC−2.":"時刻はあなたのタイムゾーン（{0}）で表示しています。サーバー時間はUTC−2です。",
+  "Strength in unity. Cute, but deadly.":"団結は力。かわいいけど、強い。","Calls":"指示","ended":"終了","in {0}":"あと{0}","{0} h":"{0}時間","{0} min":"{0}分","{0} d":"{0}日","{0} in the team":"{0}人がチーム入り","Power":"戦力"},
+ "zh-Hans":{"Leaders":"领导层","VS week":"VS周","Desert Storm":"沙漠风暴","All members":"全体成员","The alliance leader and officers.":"联盟盟主与官员。",
+  "Alliance leader":"盟主","Members":"成员","Officers":"官员","Server":"服务器","Alliance VS today":"今日联盟VS","Updated":"更新",
+  "Week of {0}":"{0} 这一周","Push week":"冲分周","Save week":"保留周","Normal week":"普通周",
+  "Mon":"周一","Tue":"周二","Wed":"周三","Thu":"周四","Fri":"周五","Sat":"周六","Week":"本周",
+  "Alliance points":"联盟积分","Members scored":"得分成员","Hit target":"达标","Daily target":"每日目标","No target":"无目标",
+  "Top 10 · {0}":"前10名 · {0}","Points this week":"本周积分","Not played yet":"尚未开始",
+  "Not recorded yet. Opening VS → Ranking in the game updates this.":"尚无记录。在游戏中打开 VS → 排行即可更新。",
+  "No VS data yet":"暂无VS数据","Team A":"A队","Team B":"B队","Prep":"准备","Signed up":"已报名","Sign-up closes":"报名截止",
+  "Teams not picked yet":"队伍尚未选定","{0} signed up for this time":"{0} 人报名此时段","Commander":"指挥官","No Desert Storm data yet":"暂无沙漠风暴数据",
+  "Season {0} · week of {1}":"第{0}赛季 · {1} 这一周","Your time":"你的时间","Server time":"服务器时间","Search name":"搜索名字","All":"全部",
+  "{0} members, newest list from {1}":"{0} 名成员 · 最新名单 {1}","this week":"本周","Picture hidden":"头像已隐藏",
+  "Data comes straight from the game, recorded on an officer's PC. Read-only.":"数据直接来自游戏，由官员电脑记录。只读页面。",
+  "Times are shown in your time zone ({0}). Server time is UTC−2.":"时间以你的时区（{0}）显示。服务器时间为 UTC−2。",
+  "Strength in unity. Cute, but deadly.":"团结就是力量。可爱，但很强。","Calls":"指令","ended":"已结束","in {0}":"{0}后","{0} h":"{0}小时","{0} min":"{0}分钟","{0} d":"{0}天","{0} in the team":"{0} 人已入队","Power":"战力"},
+ "zh-Hant":{"Leaders":"領導層","VS week":"VS週","Desert Storm":"沙漠風暴","All members":"全體成員","The alliance leader and officers.":"聯盟盟主與官員。",
+  "Alliance leader":"盟主","Members":"成員","Officers":"官員","Server":"伺服器","Alliance VS today":"今日聯盟VS","Updated":"更新",
+  "Week of {0}":"{0} 這一週","Push week":"衝分週","Save week":"保留週","Normal week":"普通週",
+  "Mon":"週一","Tue":"週二","Wed":"週三","Thu":"週四","Fri":"週五","Sat":"週六","Week":"本週",
+  "Alliance points":"聯盟積分","Members scored":"得分成員","Hit target":"達標","Daily target":"每日目標","No target":"無目標",
+  "Top 10 · {0}":"前10名 · {0}","Points this week":"本週積分","Not played yet":"尚未開始",
+  "Not recorded yet. Opening VS → Ranking in the game updates this.":"尚無紀錄。在遊戲中打開 VS → 排行即可更新。",
+  "No VS data yet":"尚無VS資料","Team A":"A隊","Team B":"B隊","Prep":"準備","Signed up":"已報名","Sign-up closes":"報名截止",
+  "Teams not picked yet":"隊伍尚未選定","{0} signed up for this time":"{0} 人報名此時段","Commander":"指揮官","No Desert Storm data yet":"尚無沙漠風暴資料",
+  "Season {0} · week of {1}":"第{0}賽季 · {1} 這一週","Your time":"你的時間","Server time":"伺服器時間","Search name":"搜尋名字","All":"全部",
+  "{0} members, newest list from {1}":"{0} 名成員 · 最新名單 {1}","this week":"本週","Picture hidden":"頭像已隱藏",
+  "Data comes straight from the game, recorded on an officer's PC. Read-only.":"資料直接來自遊戲，由官員電腦記錄。唯讀頁面。",
+  "Times are shown in your time zone ({0}). Server time is UTC−2.":"時間以你的時區（{0}）顯示。伺服器時間為 UTC−2。",
+  "Strength in unity. Cute, but deadly.":"團結就是力量。可愛，但很強。","Calls":"指令","ended":"已結束","in {0}":"{0}後","{0} h":"{0}小時","{0} min":"{0}分鐘","{0} d":"{0}天","{0} in the team":"{0} 人已入隊","Power":"戰力"},
+ ko:{"Leaders":"리더","VS week":"VS 주간","Desert Storm":"사막 폭풍","All members":"전체 멤버","The alliance leader and officers.":"연맹장과 간부들.",
+  "Alliance leader":"연맹장","Members":"멤버","Officers":"간부","Server":"서버","Alliance VS today":"오늘 연맹 VS","Updated":"업데이트",
+  "Week of {0}":"{0} 주","Push week":"푸시 주","Save week":"세이브 주","Normal week":"일반 주",
+  "Mon":"월","Tue":"화","Wed":"수","Thu":"목","Fri":"금","Sat":"토","Week":"주간",
+  "Alliance points":"연맹 포인트","Members scored":"득점한 멤버","Hit target":"목표 달성","Daily target":"일일 목표","No target":"목표 없음",
+  "Top 10 · {0}":"톱 10 · {0}","Points this week":"이번 주 포인트","Not played yet":"아직 시작 전",
+  "Not recorded yet. Opening VS → Ranking in the game updates this.":"아직 기록이 없습니다. 게임에서 VS → 랭킹을 열면 업데이트됩니다.",
+  "No VS data yet":"VS 데이터가 아직 없습니다","Team A":"A팀","Team B":"B팀","Prep":"준비","Signed up":"신청","Sign-up closes":"신청 마감",
+  "Teams not picked yet":"팀이 아직 정해지지 않았습니다","{0} signed up for this time":"이 시간에 {0}명 신청","Commander":"지휘관","No Desert Storm data yet":"사막 폭풍 데이터가 아직 없습니다",
+  "Season {0} · week of {1}":"시즌 {0} · {1} 주","Your time":"내 시간","Server time":"서버 시간","Search name":"이름 검색","All":"전체",
+  "{0} members, newest list from {1}":"멤버 {0}명 · 최신 명단 {1}","this week":"이번 주","Picture hidden":"사진 숨김",
+  "Data comes straight from the game, recorded on an officer's PC. Read-only.":"데이터는 게임에서 바로 가져와 간부 PC에서 기록합니다. 읽기 전용.",
+  "Times are shown in your time zone ({0}). Server time is UTC−2.":"시간은 내 시간대({0})로 표시됩니다. 서버 시간은 UTC−2입니다.",
+  "Strength in unity. Cute, but deadly.":"단결은 힘. 귀엽지만 강하다.","Calls":"지시","ended":"종료","in {0}":"{0} 후","{0} h":"{0}시간","{0} min":"{0}분","{0} d":"{0}일","{0} in the team":"{0}명 팀 배정","Power":"전투력"}
+};
+const LOCALE = {en:"en-GB",ja:"ja-JP","zh-Hans":"zh-CN","zh-Hant":"zh-TW",ko:"ko-KR"};
+const ROLES = {1:"Warlord",2:"Recruiter",3:"Muse",4:"Butler"};   // in-game titles, kept as the game shows them
+let LANG = localStorage.getItem("igp-lang") || (()=>{const n=(navigator.language||"en").toLowerCase();
+  if(n.startsWith("ja"))return"ja"; if(n.startsWith("ko"))return"ko";
+  if(n.startsWith("zh"))return /tw|hk|mo|hant/.test(n)?"zh-Hant":"zh-Hans"; return"en";})();
+const t = (k,...a)=>((I18N[LANG]||{})[k]||k).replace(/\{(\d)\}/g,(_,i)=>a[i]??"");
+const loc = ()=>LOCALE[LANG]||"en-GB";
+const $ = s=>document.querySelector(s);
+const esc = s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MY_TZ = (()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone}catch{return""}})();
+const big = n=>n==null?"–":n>=1e9?(n/1e9).toLocaleString(loc(),{maximumFractionDigits:2})+"B":n>=1e6?(n/1e6).toLocaleString(loc(),{maximumFractionDigits:1})+"M":n>=1e3?(n/1e3).toLocaleString(loc(),{maximumFractionDigits:0})+"K":String(n);
+const full = n=>n==null?"–":Math.round(n).toLocaleString(loc());
+const when = ms=>new Date(ms).toLocaleString(loc(),{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZoneName:"short"});
+const serverWhen = ms=>new Date(ms).toLocaleString(loc(),{weekday:"short",hour:"2-digit",minute:"2-digit",timeZone:"Etc/GMT+2"})+" (UTC−2)";
+const rel = ms=>{const s=(ms-Date.now())/1000; if(s<0)return t("ended"); if(s<3600)return t("in {0}",t("{0} min",Math.round(s/60)));
+  if(s<86400)return t("in {0}",t("{0} h",Math.round(s/3600))); return t("in {0}",t("{0} d",Math.round(s/86400)));};
+const dayDate = (ws,i)=>{const d=new Date(ws+"T00:00:00Z"); d.setUTCDate(d.getUTCDate()+i); return d.toLocaleDateString(loc(),{day:"numeric",month:"short",timeZone:"UTC"});};
+
+/* cute faces: decorative + placeholders */
+const PAL = [["#ff7fc0","#ffd1ea"],["#7fd8ff","#d4f3ff"],["#b48cff","#e6d9ff"],["#ffd166","#fff1c7"],["#19e68c","#c8ffe6"],["#ff9a76","#ffe0d4"]];
+function face(seed, opts={}){
+  const [c1,c2]=PAL[seed%PAL.length]; const v=(seed>>3)%4; const g="g"+seed+"_"+Math.random().toString(36).slice(2,6);
+  const eyes=[`<ellipse cx="38" cy="46" rx="5" ry="6.5" fill="#05070b"/><ellipse cx="62" cy="46" rx="5" ry="6.5" fill="#05070b"/><circle cx="40" cy="43.5" r="1.8" fill="#fff"/><circle cx="64" cy="43.5" r="1.8" fill="#fff"/>`,
+    `<path d="M32 47q6-7 12 0M56 47q6-7 12 0" stroke="#05070b" stroke-width="3.2" fill="none" stroke-linecap="round"/>`,
+    `<path d="M33 42l9 5-9 5M67 42l-9 5 9 5" stroke="#05070b" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+    `<circle cx="38" cy="46" r="5.5" fill="#05070b"/><path d="M56 46q6-6 12 0" stroke="#05070b" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="40" cy="44" r="1.8" fill="#fff"/>`][v];
+  const ears = (seed>>5)%3===0 ? `<path d="M22 34L26 10L44 26Z" fill="${c1}"/><path d="M78 34L74 10L56 26Z" fill="${c1}"/>` : "";
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="${g}" cx="40%" cy="35%"><stop offset="0" stop-color="${c2}"/><stop offset="1" stop-color="${c1}"/></radialGradient></defs>`+
+    (opts.bg?`<rect width="100" height="100" fill="#101624"/>`:"")+ears+
+    `<circle cx="50" cy="54" r="${opts.bg?36:42}" fill="url(#${g})"/>${eyes}`+
+    `<ellipse cx="29" cy="60" rx="6" ry="3.6" fill="#ff4d6d" opacity=".45"/><ellipse cx="71" cy="60" rx="6" ry="3.6" fill="#ff4d6d" opacity=".45"/>`+
+    `<path d="M45 61q2.5 3.5 5 0q2.5 3.5 5 0" stroke="#05070b" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`;
+}
+const BY_ID = Object.fromEntries(D.members.map(m=>[m.id,m]));
+function av(id, name){
+  const m = id && BY_ID[id];
+  if(m && m.pic) return `<div class="av"><img src="${m.pic}" alt="" loading="lazy"></div>`;
+  const seed = m ? m.seed : [...String(name||"?")].reduce((a,c)=>a*31+c.charCodeAt(0)&0xffffff,7);
+  return `<div class="av" title="${m&&!m.pic?esc(t("Picture hidden")):""}">${face(seed,{bg:true})}</div>`;
+}
+const rankBadge = r=>`<span class="badge b${r}">R${r}</span>`;
+
+function decor(){
+  const p=$("#particles"); p.innerHTML="";
+  const SYM=["♥","★","✦","♡","✧","♪"];
+  for(let i=0;i<22;i++){const s=document.createElement("span"); s.textContent=SYM[i%SYM.length]; s.style.left=(Math.random()*100)+"vw"; s.style.fontSize=(12+Math.random()*18)+"px"; s.style.setProperty("--dx",(Math.random()*120-60)+"px"); s.style.animationDuration=(9+Math.random()*10)+"s"; s.style.animationDelay=(-Math.random()*18)+"s"; p.appendChild(s);}
+  const f=$("#floaties"); f.innerHTML="";
+  [[6,22,70,-8],[88,30,56,10],[12,78,48,6],[80,84,64,-12],[50,55,40,4]].forEach(([x,y,size,r],i)=>{
+    const d=document.createElement("div"); d.className="floaty"; Object.assign(d.style,{left:x+"vw",top:y+"vh",width:size+"px",height:size+"px",animationDelay:(-i*1.3)+"s"}); d.style.setProperty("--r",r+"deg"); d.innerHTML=face(i*41+3); f.appendChild(d);});
+  document.querySelectorAll("[data-face]").forEach(e=>e.innerHTML=face(+e.dataset.face*37+11));
+}
+
+function renderStatic(){
+  document.documentElement.lang = LANG;
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
+  $("#lang").innerHTML = LANGS.map(([c,n])=>`<option value="${c}"${c===LANG?" selected":""}>${n}</option>`).join("");
+  $("#q").placeholder = t("Search name");
+}
+
+function renderHero(){
+  const A=D.alliance, n=D.members.length, r4=D.members.filter(m=>m.rank===4).length;
+  $("#heroTag").textContent = `[${A.tag}] ${A.name} · ${t("Server")} #${A.server}`;
+  $("#motto").textContent = A.motto||"";
+  $("#heroText").textContent = t("Strength in unity. Cute, but deadly.");
+  const w=D.weeks.find(w=>w.week_start===D.current_week); let today=null;
+  if(w && D.today){ today=w.rows.reduce((a,r)=>a+(r.days[D.today]||0),0); }
+  const upd = D.vs_utc||D.members_utc;
+  $("#heroChips").innerHTML = [
+    [n, t("Members")],[`${r4}/10`, "R4 · "+t("Officers")],
+    [today!=null?big(today):"–", t("Alliance VS today")],
+    [new Date(upd).toLocaleString(loc(),{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZoneName:"short"}), t("Updated")]
+  ].map(([a,b])=>`<div class="chip"><strong>${esc(a)}</strong><span>${esc(b)}</span></div>`).join("");
+}
+
+function weekTotal(id){const w=D.weeks.find(w=>w.week_start===D.current_week); const r=w&&w.rows.find(r=>r.id===id); return r?r.total:null;}
+
+function renderLeaders(){
+  const r5=D.members.find(m=>m.rank===5);
+  if(r5) {$("#r5").dataset.id=r5.id; $("#r5").innerHTML = `<span class="tag">${esc(t("Alliance leader"))}</span>
+    <div class="ring"><span class="crown">👑</span>${av(r5.id,r5.name)}</div>
+    <div class="nm">${esc(r5.name)}</div><div style="margin-top:8px">${rankBadge(5)}</div>
+    <div class="pw">${esc(t("Power"))} ${big(r5.power)}</div>`;}
+  $("#r4").innerHTML = D.members.filter(m=>m.rank===4).map(m=>`<div class="r4" data-id="${m.id}">
+    <div class="ring">${av(m.id,m.name)}</div><div class="nm">${esc(m.name)}</div>
+    <div style="margin-top:5px">${rankBadge(4)}</div>${m.role?`<span class="role">${ROLES[m.role]||""}</span>`:""}
+    <div class="pw">${esc(t("Power"))} ${big(m.power)}</div></div>`).join("");
+}
+
+let vsDay=null;
+function renderVS(){
+  const w=D.weeks.find(w=>w.week_start===D.current_week)||D.weeks[0];
+  if(!w){$("#vsSub").textContent=t("No VS data yet"); ["#vsTabs","#vsStats","#vsTop","#vsWeek"].forEach(s=>$(s).innerHTML=""); $("#vsTopTitle").textContent=""; return;}
+  const kind={push:"Push week",save:"Save week"}[w.kind]||"Normal week";
+  $("#vsSub").textContent = `${t("Week of {0}",dayDate(w.week_start,0))} · ${t(kind)}`;
+  $("#vsNote").innerHTML = w.note?`<div class="note"><b>${esc(t("Calls"))}:</b> ${esc(w.note)}</div>`:"";
+  if(!vsDay || !D.days.includes(vsDay)) vsDay = (w.captured_days.includes(D.today)?D.today:w.captured_days.at(-1))||D.days[0];
+  $("#vsTabs").innerHTML = D.days.map((d,i)=>{const has=w.captured_days.includes(d);
+    return `<button data-d="${d}" class="${d===vsDay?"on":""} ${has?"":"off"}">${esc(t(d[0].toUpperCase()+d.slice(1)))} · ${dayDate(w.week_start,i)}</button>`}).join("");
+  $("#vsTabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{vsDay=b.dataset.d; renderVS();});
+  const di=D.days.indexOf(vsDay), title=t(vsDay[0].toUpperCase()+vsDay.slice(1));
+  $("#vsTopTitle").textContent = t("Top 10 · {0}", title);
+  const target=w.targets[vsDay]||0;
+  if(!w.captured_days.includes(vsDay)){
+    const future = !w.elapsed_days.includes(vsDay);
+    $("#vsStats").innerHTML="";
+    $("#vsTop").innerHTML=`<div class="empty">${esc(future?t("Not played yet"):t("Not recorded yet. Opening VS → Ranking in the game updates this."))}</div>`;
+  } else {
+    const rows=w.rows.filter(r=>r.days[vsDay]>0).sort((a,b)=>b.days[vsDay]-a.days[vsDay]);
+    const sum=rows.reduce((a,r)=>a+r.days[vsDay],0), hit=target?rows.filter(r=>r.days[vsDay]>=target).length:null;
+    $("#vsStats").innerHTML=[[big(sum),t("Alliance points")],[rows.length+" / "+D.members.length,t("Members scored")],
+      [hit==null?"–":hit+" / "+D.members.length,t("Hit target")],[target?big(target):t("No target"),t("Daily target")]]
+      .map(([a,b])=>`<div class="chip"><strong>${esc(a)}</strong><span>${esc(b)}</span></div>`).join("");
+    const max=rows[0]?rows[0].days[vsDay]:1;
+    $("#vsTop").innerHTML=rows.slice(0,10).map((r,i)=>row(i+1,r.id,r.name,r.days[vsDay],max,target)).join("");
+  }
+  const wk=[...w.rows].filter(r=>r.total>0).sort((a,b)=>b.total-a.total), wmax=wk[0]?wk[0].total:1;
+  $("#vsWeek").innerHTML = wk.length? wk.slice(0,10).map((r,i)=>row(i+1,r.id,r.name,r.total,wmax,0)).join("") : `<div class="empty">${esc(t("No VS data yet"))}</div>`;
+}
+function row(pos,id,name,pts,max,target){
+  const cls=target?(pts>=target?"ok":"low"):"";
+  return `<div class="row" data-id="${id||""}"><div class="bar-fill" style="width:${Math.max(4,pts/max*100)}%"></div><div class="pos">${pos}</div>${av(id,name)}<div class="nm">${esc(name)}</div><div class="pts ${cls}">${full(pts)}</div></div>`;
+}
+
+function renderDS(){
+  const w=D.ds[0];
+  if(!w){$("#dsSub").textContent=t("No Desert Storm data yet"); $("#dsBody").innerHTML=""; return;}
+  $("#dsSub").textContent = t("Season {0} · week of {1}", w.season??"–", dayDate(w.week_start,0)) +
+    (w.signup_close?` · ${t("Sign-up closes")}: ${when(w.signup_close)} (${rel(w.signup_close)})`:"");
+  const teams=Object.entries(w.teams||{}).sort();
+  $("#dsBody").innerHTML = `<div class="dsgrid">`+teams.map(([k,tm])=>{
+    const no=k==="A"?1:2;
+    const picked=w.players.filter(p=>p.team===no);
+    const avail=w.players.filter(p=>p.signed_up && (p.times||[]).includes(tm.period));
+    const seen=new Set(); const list=[...picked,...avail].filter(p=>!seen.has(p.id+p.name)&&seen.add(p.id+p.name))
+      .sort((a,b)=>(b.commander-a.commander)||((b.team===no)-(a.team===no))||(b.power-a.power));
+    const prep=new Date(tm.prep).toLocaleTimeString(loc(),{hour:"2-digit",minute:"2-digit"});
+    return `<div class="team"><div class="tn"><strong>${esc(t("Team "+k))}</strong><span class="tag${k==="A"?"":" cyan"}">${esc(rel(tm.start))}</span></div>
+      <div class="when">${esc(t("Your time"))}: ${esc(when(tm.start))} · ${esc(t("Prep"))} ${esc(prep)}<small>${esc(t("Server time"))}: ${esc(serverWhen(tm.start))}</small></div>
+      <div class="sub" style="margin:12px 0 0">${esc(picked.length?t("{0} in the team",picked.length)+" · ":t("Teams not picked yet")+" · ")}${esc(t("{0} signed up for this time",avail.length))}</div>
+      <div class="faces">${list.map(p=>`<div data-id="${p.id||""}" class="pchip${p.commander?" cmd":""}${p.team===no?" in":""}" title="${p.commander?esc(t("Commander")):""}">${av(p.id,p.name)}${esc(p.name)}${p.commander?" ★":p.team===no?" ✔":""}</div>`).join("")}</div></div>`;
+  }).join("")+`</div>`;
+}
+
+let rankFilter=0;
+function renderMembers(){
+  $("#memSub").textContent = t("{0} members, newest list from {1}", D.members.length,
+    new Date(D.members_utc).toLocaleString(loc(),{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZoneName:"short"}));
+  $("#rankTabs").innerHTML=[0,5,4,3,2,1].map(r=>`<button data-r="${r}" class="${r===rankFilter?"on":""}">${r?"R"+r:esc(t("All"))}</button>`).join("");
+  $("#rankTabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{rankFilter=+b.dataset.r; renderMembers();});
+  const q=$("#q").value.trim().toLowerCase();
+  const list=D.members.filter(m=>(!rankFilter||m.rank===rankFilter)&&(!q||m.name.toLowerCase().includes(q)));
+  $("#mgrid").innerHTML=list.map(m=>{const vs=weekTotal(m.id);
+    return `<div class="mcard" data-id="${m.id}">${av(m.id,m.name)}<div class="nm">${esc(m.name)}</div><div>${rankBadge(m.rank)}</div>
+      <div class="vs">${esc(t("Power"))} ${big(m.power)}${vs?` · VS ${big(vs)}`:""}</div></div>`}).join("");
+}
+
+function renderFoot(){
+  $("#foot").innerHTML = `${esc(t("Data comes straight from the game, recorded on an officer's PC. Read-only."))}<br>${esc(t("Times are shown in your time zone ({0}). Server time is UTC−2.",MY_TZ))}`;
+}
+
+function openMember(id){
+  const m=BY_ID[id]; if(!m) return;
+  const w=D.weeks.find(w=>w.week_start===D.current_week);
+  const r=w&&w.rows.find(r=>r.id===id);
+  const days=D.days.map((d,i)=>{const v=r&&r.days[d]; const tg=w&&w.targets[d];
+    const cls=v==null?"":(tg&&v>=tg?"ok":"low");
+    return `<div class="${cls}">${esc(t(d[0].toUpperCase()+d.slice(1)))}<b>${v==null?"–":big(v)}</b></div>`}).join("");
+  const ds=D.ds[0]&&D.ds[0].players.find(p=>p.id===id);
+  const dsTxt=!ds?"–":ds.team?t(ds.team===1?"Team A":"Team B"):ds.signed_up?t("Signed up"):"–";
+  $("#mbox").innerHTML=`<button class="close" aria-label="Close">×</button>
+    <div class="ring">${m.rank===5?'<span class="crown">👑</span>':""}${av(m.id,m.name)}</div>
+    <div class="nm">${esc(m.name)}</div>
+    <div style="margin-top:8px">${rankBadge(m.rank)} ${m.role?`<span class="role">${ROLES[m.role]||""}</span>`:""}</div>
+    <div class="mstats"><div class="chip"><strong>${big(m.power)}</strong><span>${esc(t("Power"))}</span></div>
+      <div class="chip"><strong>${r?big(r.total):"–"}</strong><span>${esc(t("Points this week"))}</span></div></div>
+    <div class="mdays">${days}</div>
+    <div class="mstats" style="grid-template-columns:1fr"><div class="chip"><strong>${esc(dsTxt)}${ds&&ds.commander?" ★":""}</strong><span>${esc(t("Desert Storm"))}</span></div></div>`;
+  $("#modal").classList.add("open");
+  $("#mbox .close").onclick=closeMember;
+}
+function closeMember(){$("#modal").classList.remove("open");}
+$("#modal").onclick=e=>{if(e.target.id==="modal")closeMember();};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMember();});
+document.addEventListener("click",e=>{const c=e.target.closest("[data-id]"); if(c&&c.dataset.id&&!c.closest("#modal"))openMember(c.dataset.id);});
+
+function renderAll(){renderStatic(); renderHero(); renderLeaders(); renderVS(); renderDS(); renderMembers(); renderFoot();}
+$("#lang").onchange=e=>{LANG=e.target.value; localStorage.setItem("igp-lang",LANG); renderAll();};
+$("#q").oninput=renderMembers;
+decor(); renderAll();
+</script>
+</body>
+</html>
